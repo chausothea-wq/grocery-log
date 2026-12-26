@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f4"><title>Grocery Log</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#193b33;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(100%,580px);margin:auto;padding:24px 17px 50px}header,nav,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:24px;letter-spacing:-1px;margin:0;display:flex;align-items:center;gap:9px}svg{vertical-align:middle}button,input,select{font:inherit;color:inherit;border:1px solid #dce1da;border-radius:12px;background:white;padding:12px;min-width:0;min-height:46px}button{cursor:pointer;font-weight:600;font-size:15px}button:disabled{opacity:.48;cursor:default}button:active{transform:scale(.98)}nav{background:#eaece5;padding:4px;border-radius:15px;margin:20px 0 14px}nav button{flex:1;background:none;border:none;min-height:40px;padding:8px}nav [aria-selected=true]{background:white;box-shadow:0 1px 4px #16372e18}.hero{position:relative;overflow:hidden;background:#124d40;color:white;padding:21px;border-radius:21px}.hero svg{position:absolute;right:4px;bottom:-5px;width:36%;max-width:155px}.hero small{color:#d6eadf}.hero strong{display:block;font-size:clamp(30px,10vw,43px);letter-spacing:-1.5px;margin:4px 0 10px}.hero div{position:relative;width:68%;overflow-wrap:anywhere}.card,details{background:white;border:1px solid #e4e6df;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 3px 9px #193b3304}label,small{display:block;font-size:14px;font-weight:500;color:#536960}input,select{width:100%;margin-top:6px;background:#fdfdfb}input:focus,select:focus{outline:2px solid #35916e}form .row{margin:13px 0}form .row label{flex:1}.primary{background:#146650;color:white;border:0;width:100%}.tax{display:flex;align-items:center;gap:8px;cursor:pointer}.tax input{appearance:none;min-height:26px;width:45px;border:0;background:#d6ddd8;padding:3px;margin:0;border-radius:24px}.tax input:checked{background:#146650}.tax input:before{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%}.tax input:checked:before{transform:translateX(19px)}.link{border:0;background:none;padding:4px;color:#146650;font-size:14px;min-height:40px}h2{font-size:19px;letter-spacing:-.4px;margin:10px 0}.item{padding:12px 0;border-top:1px solid #dde4dc}.item div{flex:1;overflow-wrap:anywhere}.item small,summary small{margin-top:4px}.empty{text-align:center;padding:16px 0 24px;color:#62736b;font-size:15px}details summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"＋"}details[open] summary:after{content:"−"}summary div{flex:1}details .item{margin-top:10px}dialog{border:none;border-radius:18px;width:min(90%,380px);color:inherit}dialog::backdrop{background:#132c2566}p{line-height:1.5;font-size:14px}#warning{color:#962d18}#date{max-width:160px;margin:0;min-height:40px;padding:6px;font-size:16px}.danger{color:#a4412a}[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header><h1><svg width="31" height="32" viewBox="0 0 32 32" fill="none" stroke="#146650" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 13h26l-4 14H7zM10 13l5-9m7 9-5-9M13 18v4m6-4v4"/></svg>Grocery Log</h1><button id="settings" aria-label="Settings" style="padding:9px 12px"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="white"><path d="M2 7h20M2 17h20"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
+<nav><button id="current" aria-selected="true">Current trip</button><button id="past" aria-selected="false">History</button></nav>
+<p id="warning" role="alert" hidden></p>
+<section id="trip">
+<div class="hero">
+<svg viewBox="0 0 160 155" aria-hidden="true">
+<circle cx="83" cy="86" r="65" fill="#20604f"/>
+<g transform="rotate(20 112 58)"><rect x="100" y="5" width="29" height="112" rx="15" fill="#ffbd63"/><path d="M101 26l14 5m-14 11 14 5m-14 11 14 5" stroke="#cc763d" stroke-width="5" stroke-linecap="round"/></g>
+<path fill="#9ac970" d="M64 90Q12 84 15 46Q30 42 40 56Q25 29 43 22Q61 34 58 56Q65 29 78 39Q85 64 64 90"/>
+<path d="M61 88L42 43M49 67L27 56" fill="none" stroke="#538450" stroke-width="3"/>
+<circle cx="81" cy="73" r="23" fill="#ff7656"/><path d="M80 53q-8-14 6-20M80 53q11-20 23-10Q96 55 80 53" fill="#73ae56" stroke="#43683a" stroke-width="3"/>
+<path fill="#d99655" d="M30 77l9-5 8 5 9-5 9 5 10-5 10 5 9-5 10 5 9-5 9 5 10-5-9 85H41z"/>
+<path fill="#ffda93" d="M30 77l9-5 8 5 9-5 9 5 10-5 10 5 9-5 10 5 9-5-6 85H41z"/>
+<path d="M55 93q17 48 37 0" fill="none" stroke="#ad6a36" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div><small>Trip total</small><strong id="total" aria-live="polite"></strong><small id="breakdown"></small></div></div>
+<form id="entry" class="card">
+<label>Item<input id="product" required maxlength="100" placeholder="e.g. Apples" autocomplete="off"></label>
+<div class="row"><label>Quantity<input id="qty" type="number" min=".001" max="99999" step=".001" inputmode="decimal" required value="1"></label><label>Unit price (<span id="symbol"></span>)<input id="price" type="number" min="0" max="999999" step=".01" inputmode="decimal" required placeholder="0.00"></label></div>
+<div class="row"><label class="tax"><input id="tax" type="checkbox" role="switch">Apply tax</label><button type="button" class="link" id="rate"></button></div>
+<div style="display:flex;gap:8px"><button type="button" id="cancel" hidden>Cancel</button><button class="primary" id="add">＋ Add item</button></div>
+</form>
+<div class="row"><h2 id="count"></h2><input id="date" type="date" aria-label="Trip date"></div>
+<div id="items"></div><button class="primary" id="save">Save trip</button>
+</section>
+<section id="history" hidden><div class="row"><h2>Saved trips</h2><button id="export">Export CSV ↓</button></div><div id="records"></div><p>Export all saved purchases as a CSV file for Excel. Your history is stored only on this device in this browser. Clearing site data removes it.</p></section>
+<dialog id="config"><form id="prefs"><h2>Settings</h2><label>Tax rate (%)<input type="number" required min="0" max="100" step=".0001" inputmode="decimal" id="percent"></label><p>Changing the rate updates taxable items in the current trip. Saved trips keep their original rate.</p><label>Currency<select id="currency"><option>USD</option><option>CAD</option><option>AUD</option><option>NZD</option><option>GBP</option><option>EUR</option><option>INR</option><option>PHP</option><option>ZAR</option></select></label><div class="row"><button type="button" id="close">Cancel</button><button class="primary">Save settings</button></div></form></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id), today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+let s={items:[],trips:[],currency:'USD',rate:6.25,defaultsVersion:2,date:today()},edit=-1,enable=false,blocked=false
+function warn(msg){$('warning').hidden=false;$('warning').textContent=msg}
+try{const raw=localStorage.getItem('groceries1');if(raw){s=JSON.parse(raw);if(!s.defaultsVersion){if(!s.rate&&!s.items.some(i=>i.tax))s.rate=6.25;s.defaultsVersion=2}}}catch{blocked=true;warn('Storage unavailable. Changes will not persist.')}
+function persist(){if(!blocked)try{localStorage.setItem('groceries1',JSON.stringify(s))}catch{warn('Unable to save to this device. Export your history before closing.')}render()}
+const money=(n,c=s.currency)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,currencyDisplay:'narrowSymbol'}).format(n/100)
+function calculate(i,r){const base=Math.round(Math.round(i.qty*1000)*i.price/1000),tax=i.tax?Math.round(base*Math.round(r*10000)/1000000):0;return {base,tax,sum:base+tax}}
+function totals(t){return t.items.reduce((a,i)=>{let b=calculate(i,t.rate);return {base:a.base+b.base,tax:a.tax+b.tax,sum:a.sum+b.sum}},{base:0,tax:0,sum:0})}
+function el(type,txt='',cls=''){let e=document.createElement(type);e.textContent=txt;e.className=cls;return e}
+function lines(t,box){
+ t.items.forEach((i,k)=>{
+ let b=calculate(i,t.rate),m=n=>money(n,t.currency),row=el('div','','row item'),info=el('div',i.name)
+ info.append(el('small',i.qty+' × '+m(i.price)+(i.tax?' + '+m(b.tax)+' tax':'')))
+ row.append(info,el('b',m(b.sum)))
+ if(t===s){let change=el('button','Edit','link'),del=el('button','×','link danger');del.setAttribute('aria-label','Remove '+i.name)
+ change.onclick=()=>{edit=k;$('product').value=i.name;$('qty').value=i.qty;$('price').value=(i.price/100).toFixed(2);$('tax').checked=i.tax;$('product').focus();render()}
+ del.onclick=()=>{if(confirm('Remove '+i.name+'?')){s.items.splice(k,1);if(edit===k)reset();else if(edit>k)edit--;persist()}}
+ row.append(change,del)}
+ box.append(row)
+ })}
+function render(){
+ let b=totals(s);$('total').textContent=money(b.sum);$('breakdown').textContent=money(b.base)+' + '+money(b.tax)+' tax'
+ $('symbol').textContent=s.currency;$('rate').textContent=s.rate?s.rate+'% tax rate ›':'Set tax rate ›'
+ $('date').value=s.date;$('count').textContent='Items ('+s.items.length+')';$('save').disabled=!s.items.length||edit>=0
+ $('cancel').hidden=edit<0;$('add').textContent=edit<0?'＋ Add item':'Update item'
+ $('items').replaceChildren();lines(s,$('items'));if(!s.items.length)$('items').append(el('div','Add your first purchase above.','empty'))
+ $('records').replaceChildren();$('export').disabled=!s.trips.length
+ if(!s.trips.length)$('records').append(el('div','Saved trips will appear here.','empty'))
+ for(const t of s.trips){let d=el('details'),h=el('summary'),title=el('div',new Date(t.date+'T12:00').toLocaleDateString(undefined,{dateStyle:'medium'})),a=totals(t)
+ title.append(el('small',t.items.length+' item'+(t.items.length===1?'':'s')+' · '+t.currency))
+ h.append(title,el('b',money(a.sum,t.currency)));d.append(h);lines(t,d)
+ d.append(el('small','Tax ('+t.rate+'%) included: '+money(a.tax,t.currency)))
+ let del=el('button','Delete trip','link danger');del.onclick=()=>{if(confirm('Permanently delete this saved trip?')){s.trips=s.trips.filter(x=>x!==t);persist()}};d.append(del);$('records').append(d)}
+}
+function settings(auto=false){enable=auto;$('percent').value=s.rate||'';$('currency').value=s.currency;$('config').showModal()}
+$('settings').onclick=$('rate').onclick=()=>settings()
+$('close').onclick=()=>$('config').close()
+$('tax').onchange=()=>{if($('tax').checked&&!s.rate){$('tax').checked=false;settings(true)}}
+$('prefs').onsubmit=e=>{e.preventDefault();s.rate=+$('percent').value;s.currency=$('currency').value;if(enable)$('tax').checked=true;if(!s.rate)$('tax').checked=false;$('config').close();persist()}
+function reset(){edit=-1;$('entry').reset()}
+$('cancel').onclick=()=>{reset();render()}
+$('entry').onsubmit=e=>{e.preventDefault();let name=$('product').value.trim();if(!name)return $('product').focus()
+let i={name,qty:+$('qty').value,price:Math.round(100*$('price').value),tax:$('tax').checked}
+if(edit<0)s.items.push(i);else s.items[edit]=i;reset();persist();$('product').focus()}
+$('date').onchange=()=>{s.date=$('date').value||today();persist()}
+function tab(past){$('trip').hidden=past;$('history').hidden=!past;$('past').setAttribute('aria-selected',past);$('current').setAttribute('aria-selected',!past)}
+$('past').onclick=()=>tab(true);$('current').onclick=()=>tab(false)
+$('save').onclick=()=>{if($('product').value||$('price').value){alert('Add your unfinished item or clear its name and price first.');return}
+s.trips.unshift({date:s.date,currency:s.currency,rate:s.rate,items:s.items,id:Date.now()});s.trips.sort((a,b)=>b.date.localeCompare(a.date));s.items=[];s.date=today();reset();persist();tab(true);window.scrollTo(0,0)}
+function csv(){
+let rows=[['Trip ID','Date','Item','Quantity','Currency','Unit price','Subtotal','Tax rate (%)','Tax','Total']]
+for(let t of s.trips)for(let i of t.items){let b=calculate(i,t.rate),f=n=>(n/100).toFixed(2);rows.push([t.id,t.date,/^[=+@-]/.test(i.name)?"'"+i.name:i.name,i.qty,t.currency,f(i.price),f(b.base),i.tax?t.rate:0,f(b.tax),f(b.sum)])}
+return '\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')}
+$('export').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));a.download='groceries-'+today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+render()
+if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>warn('Offline mode unavailable.'))
+</script></body></html>
+
