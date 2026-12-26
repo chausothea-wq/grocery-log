@@ -5,10 +5,43 @@
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#193b33;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(100%,580px);margin:auto;padding:24px 17px 50px}header,nav,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:24px;letter-spacing:-1px;margin:0;display:flex;align-items:center;gap:9px}svg{vertical-align:middle}button,input,select{font:inherit;color:inherit;border:1px solid #dce1da;border-radius:12px;background:white;padding:12px;min-width:0;min-height:46px}button{cursor:pointer;font-weight:600;font-size:15px}button:disabled{opacity:.48;cursor:default}button:active{transform:scale(.98)}nav{background:#eaece5;padding:4px;border-radius:15px;margin:20px 0 14px}nav button{flex:1;background:none;border:none;min-height:40px;padding:8px}nav [aria-selected=true]{background:white;box-shadow:0 1px 4px #16372e18}.hero{position:relative;overflow:hidden;background:#124d40;color:white;padding:21px;border-radius:21px}.hero svg{position:absolute;right:4px;bottom:-5px;width:36%;max-width:155px}.hero small{color:#d6eadf}.hero strong{display:block;font-size:clamp(30px,10vw,43px);letter-spacing:-1.5px;margin:4px 0 10px}.hero div{position:relative;width:68%;overflow-wrap:anywhere}.card,details{background:white;border:1px solid #e4e6df;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 3px 9px #193b3304}label,small{display:block;font-size:14px;font-weight:500;color:#536960}input,select{width:100%;margin-top:6px;background:#fdfdfb}input:focus,select:focus{outline:2px solid #35916e}form .row{margin:13px 0}form .row label{flex:1}.primary{background:#146650;color:white;border:0;width:100%}.tax{display:flex;align-items:center;gap:8px;cursor:pointer}.tax input{appearance:none;min-height:26px;width:45px;border:0;background:#d6ddd8;padding:3px;margin:0;border-radius:24px}.tax input:checked{background:#146650}.tax input:before{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%}.tax input:checked:before{transform:translateX(19px)}.link{border:0;background:none;padding:4px;color:#146650;font-size:14px;min-height:40px}h2{font-size:19px;letter-spacing:-.4px;margin:10px 0}.item{padding:12px 0;border-top:1px solid #dde4dc}.item div{flex:1;overflow-wrap:anywhere}.item small,summary small{margin-top:4px}.empty{text-align:center;padding:16px 0 24px;color:#62736b;font-size:15px}details summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"＋"}details[open] summary:after{content:"−"}summary div{flex:1}details .item{margin-top:10px}dialog{border:none;border-radius:18px;width:min(90%,380px);color:inherit}dialog::backdrop{background:#132c2566}p{line-height:1.5;font-size:14px}#warning{color:#962d18}#date{max-width:160px;margin:0;min-height:40px;padding:6px;font-size:16px}.danger{color:#a4412a}[hidden]{display:none!important}
+nav{gap:2px}nav button{flex:auto;padding:7px 3px;font-size:clamp(12px,3.6vw,15px)}
+#lists form.row{align-items:end;margin-bottom:14px}
+#lists label,.planTitle{flex:1;min-width:0;overflow-wrap:anywhere}
+#lists .primary{width:auto}
+#lists .amount{flex:0 0 26%}
+#lists .card{padding:14px}
+.meter{display:block;width:100%;height:7px;margin:10px 0 14px;accent-color:#146650}
+.complete{color:#146650}.needed{color:#9a501c}
+#comparison{background:#eef5eb;border-color:#d5e5d1;padding:13px}
+#comparison summary{font-weight:600}
+#comparison summary small{margin:0}
+#comparison .meter{margin-bottom:0}
+.planRows .item{gap:7px;font-size:15px}
+.planRows .link{padding:3px}
+.planRows .item small{line-height:1.4}
+#manage{margin-top:12px}
+#manage button{min-height:36px}
+#planEntry{display:grid;grid-template-columns:minmax(0,1fr) 25% auto;gap:7px;align-items:end}
+#planEntry button{padding:8px}
+#lists h2{margin-top:0}
 </style></head>
 <body><main>
 <header><h1><svg width="31" height="32" viewBox="0 0 32 32" fill="none" stroke="#146650" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 13h26l-4 14H7zM10 13l5-9m7 9-5-9M13 18v4m6-4v4"/></svg>Grocery Log</h1><button id="settings" aria-label="Settings" style="padding:9px 12px"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="white"><path d="M2 7h20M2 17h20"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
-<nav><button id="current" aria-selected="true">Current trip</button><button id="past" aria-selected="false">History</button></nav>
+<nav><button id="current" aria-selected="true">Current trip</button><button id="shopping" aria-selected="false">Shopping lists</button><button id="past" aria-selected="false">History</button></nav>
+<section id="lists" hidden>
+<div class="row"><h2>Shopping lists</h2><button class="link" id="newList">＋ New list</button></div>
+<form class="row" id="createList" hidden><label>List name<input id="listName" placeholder="Weekly groceries" required maxlength="60"></label><button class="primary">Create</button></form>
+<div id="manage" hidden>
+<label>Compare current trip with<select id="listPicker"></select></label>
+<div id="editor" class="card">
+<form id="planEntry"><label>Item<input id="planned" placeholder="e.g. Milk" maxlength="100" required></label><label>Qty<input id="amount" type="number" value="1" min=".001" max="99999" step=".001" inputmode="decimal" required></label><button class="primary" id="planSubmit">Add</button></form>
+<button id="stopEdit" class="link" hidden>Cancel edit</button>
+<p>Add the same item name to your cart to match it automatically.</p>
+<div id="planView" class="planRows"></div>
+<div class="row"><button class="link" id="rename">Rename list</button><button class="link danger" id="removeList">Delete list</button></div>
+</div></div>
+</section>
 <p id="warning" role="alert" hidden></p>
 <section id="trip">
 <div class="hero">
@@ -23,6 +56,7 @@
 <path d="M55 93q17 48 37 0" fill="none" stroke="#ad6a36" stroke-width="5" stroke-linecap="round"/>
 </svg>
 <div><small>Trip total</small><strong id="total" aria-live="polite"></strong><small id="breakdown"></small></div></div>
+<details id="comparison" hidden><summary id="progressText"></summary><div id="cartCheck" class="planRows"></div><button class="link" id="manageLists">Change or edit list ›</button></details>
 <form id="entry" class="card">
 <label>Item<input id="product" required maxlength="100" placeholder="e.g. Apples" autocomplete="off"></label>
 <div class="row"><label>Quantity<input id="qty" type="number" min=".001" max="99999" step=".001" inputmode="decimal" required value="1"></label><label>Unit price (<span id="symbol"></span>)<input id="price" type="number" min="0" max="999999" step=".01" inputmode="decimal" required placeholder="0.00"></label></div>
@@ -32,7 +66,7 @@
 <div class="row"><h2 id="count"></h2><input id="date" type="date" aria-label="Trip date"></div>
 <div id="items"></div><button class="primary" id="save">Save trip</button>
 </section>
-<section id="history" hidden><div class="row"><h2>Saved trips</h2><button id="export">Export CSV ↓</button></div><div id="records"></div><p>Export all saved purchases as a CSV file for Excel. Your history is stored only on this device in this browser. Clearing site data removes it.</p></section>
+<section id="history" hidden><div class="row"><h2>Saved trips</h2><button id="export">Export CSV ↓</button></div><button id="share" class="primary">Email or share CSV</button><p id="shareHelp" role="status">Choose Mail in the share menu, then enter a recipient and tap Send.</p><div id="records"></div><p>Export all saved purchases as a CSV file for Excel. Your history is stored only on this device in this browser. Clearing site data removes it.</p></section>
 <dialog id="config"><form id="prefs"><h2>Settings</h2><label>Tax rate (%)<input type="number" required min="0" max="100" step=".0001" inputmode="decimal" id="percent"></label><p>Changing the rate updates taxable items in the current trip. Saved trips keep their original rate.</p><label>Currency<select id="currency"><option>USD</option><option>CAD</option><option>AUD</option><option>NZD</option><option>GBP</option><option>EUR</option><option>INR</option><option>PHP</option><option>ZAR</option></select></label><div class="row"><button type="button" id="close">Cancel</button><button class="primary">Save settings</button></div></form></dialog>
 </main>
 <script>
@@ -56,18 +90,117 @@ function lines(t,box){
  row.append(change,del)}
  box.append(row)
  })}
+s.lists??=[]
+const selected=()=>s.lists.find(l=>l.id===s.active)
+const key=name=>name.trim().replace(/\s+/g,' ').toLowerCase()
+const units=q=>Math.round(q*1000)
+let changing=-1
+function planReset(){changing=-1;$('planEntry').reset();$('planSubmit').textContent='Add';$('stopEdit').hidden=true}
+function choose(id){
+ s.active=id;planReset();$('createList').hidden=true;$('comparison').open=false;persist()
+}
+$('listPicker').onchange=e=>choose(e.target.value)
+$('newList').onclick=()=>{$('createList').hidden=!$('createList').hidden;drawLists();if(!$('createList').hidden)$('listName').focus()}
+function validName(value,except){
+ if(!value?.trim())return false
+ if(s.lists.some(l=>l!==except&&key(l.name)===key(value))){alert('That list already exists.');return false}
+ return true
+}
+$('createList').onsubmit=e=>{
+ e.preventDefault();const name=$('listName').value.trim()
+ if(!validName(name))return
+ const id=String(Date.now());s.lists.unshift({name,id,items:[]});$('createList').reset();choose(id);$('planned').focus()
+}
+$('rename').onclick=()=>{
+ const l=selected(),name=prompt('List name',l.name)?.trim()
+ if(validName(name,l)){l.name=name;persist()}
+}
+$('removeList').onclick=()=>{
+ if(confirm('Delete '+selected().name+'? Your cart and saved trips will stay unchanged.')){
+  s.lists=s.lists.filter(l=>l!==selected());choose('')
+ }
+}
+$('stopEdit').onclick=planReset
+$('planEntry').onsubmit=e=>{
+ e.preventDefault();const name=$('planned').value.trim(),qty=+$('amount').value,items=selected().items
+ if(!name)return $('planned').focus()
+ const same=items.findIndex(i=>key(i.name)===key(name))
+ if(same>=0&&same!==changing){
+  if(changing>=0)return alert('That item is already on the list. Edit its quantity instead.')
+  const sum=(units(items[same].qty)+units(qty))/1000
+  if(sum>99999)return alert('Maximum quantity is 99999.')
+  items[same].qty=sum
+ }else items[changing<0?items.length:changing]={name,qty}
+ planReset();persist();$('planned').focus()
+}
+function fillCart(i,qty){
+ if(edit>=0||$('product').value||$('price').value||$('qty').value!=='1'||$('tax').checked){
+  if(!confirm('Replace the unfinished item in Current trip?'))return
+ }
+ reset();tab(false);$('comparison').open=false;$('product').value=i.name;$('qty').value=qty;$('price').focus();render()
+}
+function action(row,label,fn,description){
+ const button=el('button',label,'link');button.onclick=fn;button.setAttribute('aria-label',description);row.append(button)
+}
+function compare(list,items,box,mode){
+ box.replaceChildren()
+ const cart=new Map()
+ for(const i of items){
+  const k=key(i.name),entry=cart.get(k)||{name:i.name,n:0}
+  entry.n+=units(i.qty);cart.set(k,entry)
+ }
+ let ready=0,extra=0
+ const rows=el('div','','planRows')
+ function line(name,status,cls){
+  const row=el('div','','row item'),info=el('div',name)
+  info.append(el('small',status,cls));row.append(info);rows.append(row);return row
+ }
+ list.items.forEach((i,k)=>{
+  const id=key(i.name),got=cart.get(id)?.n||0,left=(units(i.qty)-got)/1000
+  cart.delete(id)
+  if(left<=0)ready++
+  if(left<0)extra++
+  const label=left>0?left+' needed':left<0?(-left)+' extra':'✓ Complete'
+  const row=line(i.name,got/1000+' of '+i.qty+' in cart · '+label,left===0?'complete':'needed')
+  if(mode!=='saved'&&left>0)action(row,'＋ Cart',()=>fillCart(i,left),'Add '+i.name+' to cart')
+  if(mode==='edit'){
+   action(row,'Edit',()=>{changing=k;$('planned').value=i.name;$('amount').value=i.qty;$('planSubmit').textContent='Save';$('stopEdit').hidden=false;$('planned').focus()},'Edit '+i.name)
+   action(row,'×',()=>{list.items.splice(k,1);planReset();persist()},'Remove '+i.name)
+  }
+ })
+ if(!list.items.length){box.append(el('small','Add an item to start comparing.'));return}
+ for(const c of cart.values())line(c.name,c.n/1000+' in cart · Not on list','needed')
+ const progress=ready+' of '+list.items.length+' complete'+(extra?' · '+extra+' over quantity':'')+(cart.size?' · '+cart.size+' unlisted':'')
+ const title=el('div',list.name,'planTitle');title.append(el('small',progress))
+ const bar=el('progress','','meter');bar.max=list.items.length;bar.value=ready;bar.setAttribute('aria-label',progress)
+ if(mode==='cart'){title.append(bar);$('progressText').replaceChildren(title)}
+ else box.append(title,bar)
+ box.append(rows)
+}
+function drawLists(){
+ const l=selected()
+ $('manage').hidden=!s.lists.length;$('newList').hidden=!s.lists.length
+ if(!s.lists.length)$('createList').hidden=false
+ $('newList').textContent=$('createList').hidden?'＋ New list':'Cancel'
+ $('listPicker').replaceChildren(new Option('No comparison',''),...s.lists.map(item=>new Option(item.name,item.id)))
+ $('listPicker').value=l?.id||''
+ $('editor').hidden=!l;$('comparison').hidden=!l?.items.length
+ if(l){compare(l,s.items,$('planView'),'edit');compare(l,s.items,$('cartCheck'),'cart')}
+}
 function render(){
+ drawLists()
  let b=totals(s);$('total').textContent=money(b.sum);$('breakdown').textContent=money(b.base)+' + '+money(b.tax)+' tax'
  $('symbol').textContent=s.currency;$('rate').textContent=s.rate?s.rate+'% tax rate ›':'Set tax rate ›'
  $('date').value=s.date;$('count').textContent='Items ('+s.items.length+')';$('save').disabled=!s.items.length||edit>=0
  $('cancel').hidden=edit<0;$('add').textContent=edit<0?'＋ Add item':'Update item'
  $('items').replaceChildren();lines(s,$('items'));if(!s.items.length)$('items').append(el('div','Add your first purchase above.','empty'))
- $('records').replaceChildren();$('export').disabled=!s.trips.length
+ $('records').replaceChildren();$('share').disabled=$('export').disabled=!s.trips.length
  if(!s.trips.length)$('records').append(el('div','Saved trips will appear here.','empty'))
  for(const t of s.trips){let d=el('details'),h=el('summary'),title=el('div',new Date(t.date+'T12:00').toLocaleDateString(undefined,{dateStyle:'medium'})),a=totals(t)
  title.append(el('small',t.items.length+' item'+(t.items.length===1?'':'s')+' · '+t.currency))
  h.append(title,el('b',money(a.sum,t.currency)));d.append(h);lines(t,d)
  d.append(el('small','Tax ('+t.rate+'%) included: '+money(a.tax,t.currency)))
+ if(t.list){const box=el('div','','card');compare(t.list,t.items,box,'saved');d.append(box)}
  let del=el('button','Delete trip','link danger');del.onclick=()=>{if(confirm('Permanently delete this saved trip?')){s.trips=s.trips.filter(x=>x!==t);persist()}};d.append(del);$('records').append(d)}
 }
 function settings(auto=false){enable=auto;$('percent').value=s.rate||'';$('currency').value=s.currency;$('config').showModal()}
@@ -81,16 +214,36 @@ $('entry').onsubmit=e=>{e.preventDefault();let name=$('product').value.trim();if
 let i={name,qty:+$('qty').value,price:Math.round(100*$('price').value),tax:$('tax').checked}
 if(edit<0)s.items.push(i);else s.items[edit]=i;reset();persist();$('product').focus()}
 $('date').onchange=()=>{s.date=$('date').value||today();persist()}
-function tab(past){$('trip').hidden=past;$('history').hidden=!past;$('past').setAttribute('aria-selected',past);$('current').setAttribute('aria-selected',!past)}
+function tab(past){
+ const shopping=past==='lists'
+ $('trip').hidden=!!past;$('history').hidden=past!==true;$('lists').hidden=!shopping
+ $('shopping').setAttribute('aria-selected',shopping);$('past').setAttribute('aria-selected',past===true);$('current').setAttribute('aria-selected',!past)
+ window.scrollTo(0,0)
+}
+$('shopping').onclick=$('manageLists').onclick=()=>tab('lists')
 $('past').onclick=()=>tab(true);$('current').onclick=()=>tab(false)
 $('save').onclick=()=>{if($('product').value||$('price').value){alert('Add your unfinished item or clear its name and price first.');return}
-s.trips.unshift({date:s.date,currency:s.currency,rate:s.rate,items:s.items,id:Date.now()});s.trips.sort((a,b)=>b.date.localeCompare(a.date));s.items=[];s.date=today();reset();persist();tab(true);window.scrollTo(0,0)}
+const list=selected()?.items.length?JSON.parse(JSON.stringify(selected())):undefined
+s.trips.unshift({date:s.date,currency:s.currency,rate:s.rate,items:s.items,id:Date.now(),list});s.trips.sort((a,b)=>b.date.localeCompare(a.date));s.items=[];s.date=today();reset();persist();tab(true);window.scrollTo(0,0)}
 function csv(){
 let rows=[['Trip ID','Date','Item','Quantity','Currency','Unit price','Subtotal','Tax rate (%)','Tax','Total']]
 for(let t of s.trips)for(let i of t.items){let b=calculate(i,t.rate),f=n=>(n/100).toFixed(2);rows.push([t.id,t.date,/^[=+@-]/.test(i.name)?"'"+i.name:i.name,i.qty,t.currency,f(i.price),f(b.base),i.tax?t.rate:0,f(b.tax),f(b.sum)])}
 return '\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')}
-$('export').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));a.download='groceries-'+today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function exportFile(){return new File([csv()],'groceries-'+today()+'.csv',{type:'text/csv'})}
+$('export').onclick=()=>{const file=exportFile(),a=el('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+$('share').onclick=async()=>{
+ const help=$('shareHelp')
+ try{
+  const data={files:[exportFile()]}
+  if(navigator.share&&navigator.canShare?.(data)){
+   await navigator.share(data)
+   return
+  }
+ }catch(error){if(error.name==='AbortError')return}
+ help.textContent='File sharing is unavailable here. Tap Export CSV, then attach the downloaded file in your email app.'
+}
 render()
 if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>warn('Offline mode unavailable.'))
 </script></body></html>
+
 
